@@ -9,7 +9,9 @@
       "mcp__neon__get_database_tables",
       "mcp__neon__describe_table_schema",
       "mcp__neon__run_sql_transaction",
+      "Bash(git checkout:*)",
       "Bash(git merge:*)",
+      "Bash(npx:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)"
     ]

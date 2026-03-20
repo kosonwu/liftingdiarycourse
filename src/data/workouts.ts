@@ -3,6 +3,18 @@ import { db } from "@/db";
 import { workouts, workoutExercises, exercises, sets } from "@/db/schema";
 import { eq, and, inArray } from "drizzle-orm";
 
+export async function createWorkout(name: string, date: string): Promise<number> {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [workout] = await db
+    .insert(workouts)
+    .values({ userId, name, date })
+    .returning({ id: workouts.id });
+
+  return workout.id;
+}
+
 export type WorkoutWithExercises = {
   id: number;
   title: string;
