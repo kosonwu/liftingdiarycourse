@@ -2,6 +2,21 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Documentation First
+
+**Before generating any code, Claude Code must read all relevant documentation files in the `docs/` directory.**
+
+- Always consult `docs/` for specifications before writing or modifying any code.
+- Code that conflicts with the guidelines in `docs/` must not be generated.
+- If a `docs/` file covers the area being worked on (UI, data, API, etc.), its rules take precedence.
+
+- /docs/auth.md
+- /docs/data-fetching.md
+- /docs/data-mutations.md
+- /docs/ui.md
+- /docs/server-components.md
+- /docs/routing.md
+
 ## Project Overview
 
 This is a Next.js 16.1.6 application using the App Router architecture, TypeScript, React 19, and Tailwind CSS 4. Authentication is handled by Clerk.
