@@ -24,6 +24,28 @@ export type WorkoutWithExercises = {
   }[];
 };
 
+export async function getWorkoutById(id: number) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [workout] = await db
+    .select()
+    .from(workouts)
+    .where(and(eq(workouts.id, id), eq(workouts.userId, userId)));
+
+  return workout ?? null;
+}
+
+export async function updateWorkout(id: number, name: string, date: string) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  await db
+    .update(workouts)
+    .set({ name, date })
+    .where(and(eq(workouts.id, id), eq(workouts.userId, userId)));
+}
+
 export async function getWorkoutsForDate(date: string): Promise<WorkoutWithExercises[]> {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
