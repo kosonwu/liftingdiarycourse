@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { format } from "date-fns";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getWorkoutsForDate } from "@/data/workouts";
@@ -42,7 +43,8 @@ export default async function DashboardPage({
         ) : (
           <div className="flex flex-col gap-4">
             {workoutRecords.map((record) => (
-              <Card key={record.id}>
+              <Link key={record.id} href={`/dashboard/workout/${record.id}`}>
+              <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-base">{record.title}</CardTitle>
                 </CardHeader>
@@ -65,6 +67,7 @@ export default async function DashboardPage({
                   </ul>
                 </CardContent>
               </Card>
+              </Link>
             ))}
           </div>
         )}
