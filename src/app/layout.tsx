@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import {
   ClerkProvider,
   SignInButton,
@@ -46,7 +47,14 @@ export default function RootLayout({
           >
             <header className="border-b border-zinc-200 dark:border-zinc-800">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-                <h1 className="text-xl font-semibold">Lifting Diary</h1>
+                <SignedIn>
+                  <Link href="/dashboard">
+                    <h1 className="text-xl font-semibold">Lifting Diary</h1>
+                  </Link>
+                </SignedIn>
+                <SignedOut>
+                  <h1 className="text-xl font-semibold">Lifting Diary</h1>
+                </SignedOut>
                 <div className="flex items-center gap-4">
                   <ModeToggle />
                   <SignedOut>
