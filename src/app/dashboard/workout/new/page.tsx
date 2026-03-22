@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,9 +9,11 @@ import { Label } from "@/components/ui/label";
 import { createWorkoutAction } from "./actions";
 
 export default function NewWorkoutPage() {
+  const searchParams = useSearchParams();
   const today = format(new Date(), "yyyy-MM-dd");
+  const initialDate = searchParams.get("date") ?? today;
   const [name, setName] = useState("");
-  const [date, setDate] = useState(today);
+  const [date, setDate] = useState(initialDate);
   const [isPending, setIsPending] = useState(false);
   const router = useRouter();
 

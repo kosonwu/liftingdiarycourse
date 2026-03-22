@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { format } from "date-fns";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { getWorkoutsForDate } from "@/data/workouts";
 import DashboardDatePicker from "@/components/dashboard-date-picker";
 
@@ -29,7 +30,12 @@ export default async function DashboardPage({
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-8">
-      <h2 className="text-2xl font-semibold mb-6">Dashboard</h2>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-semibold">Dashboard</h2>
+        <Button asChild>
+          <Link href={`/dashboard/workout/new?date=${date}`}>Log New Workout</Link>
+        </Button>
+      </div>
 
       <DashboardDatePicker date={date} />
 
